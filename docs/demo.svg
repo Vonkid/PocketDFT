@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="720" viewBox="0 0 1040 720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="112%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      .mono {
+        font-family: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", monospace;
+        font-size: 13.5px;
+      }
+      .title {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        fill: #94a3b8;
+      }
+      .badge {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .section {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        fill: #7dd3fc;
+      }
+      .prompt { fill: #38bdf8; font-weight: 700; }
+      .cmd    { fill: #f8fafc; }
+      .flag   { fill: #c084fc; }
+      .str    { fill: #fde047; }
+      .ok     { fill: #4ade80; font-weight: 700; }
+      .muted  { fill: #94a3b8; }
+      .val    { fill: #e2e8f0; font-weight: 600; }
+      .accent { fill: #34d399; font-weight: 700; }
+      .cyan   { fill: #67e8f9; font-weight: 600; }
+      .box    { fill: #111827; stroke: #334155; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1040" height="720" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Terminal Window -->
+  <rect x="28" y="24" width="984" height="672" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2" filter="url(#shadow)"/>
+
+  <!-- Title Bar -->
+  <path d="M28 38 a14 14 0 0 1 14 -14 h956 a14 14 0 0 1 14 14 v26 h-984 z" fill="#161b22"/>
+  <line x1="28" y1="64" x2="1012" y2="64" stroke="#30363d" stroke-width="1"/>
+  <circle cx="54" cy="44" r="6" fill="#ff5f56"/>
+  <circle cx="74" cy="44" r="6" fill="#ffbd2e"/>
+  <circle cx="94" cy="44" r="6" fill="#27c93f"/>
+  <text x="520" y="48" text-anchor="middle" class="title">qc-workflow-agent  —  Qwen3.5-4B (124 MB QLoRA) · Local Offline</text>
+
+  <!-- Step 1 -->
+  <rect x="56" y="82" width="268" height="24" rx="6" fill="#172554" stroke="#2563eb" stroke-width="0.9"/>
+  <text x="68" y="98" class="section">1. NATURAL LANGUAGE → GAUSSIAN</text>
+
+  <text x="56" y="128" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
+  <text x="74" y="150" class="mono" xml:space="preserve"><tspan class="flag">--smiles</tspan><tspan class="str"> 'COc1ccccc1'</tspan><tspan class="flag"> --scheduler</tspan><tspan class="cmd"> local</tspan><tspan class="flag"> --output</tspan><tspan class="cmd"> absorption</tspan></text>
+
+  <text x="56" y="179" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> Decision JSON  </tspan><tspan class="val">CAM-B3LYP/def2SVP · SMD(Acetonitrile) · TD(NStates=10) · formchk</tspan></text>
+  <text x="56" y="201" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> Auto-defaults  </tspan><tspan class="val">8 CPUs · 12 GB Gaussian / 16 GB Host · 24:00:00 (safe headroom)</tspan></text>
+  <text x="56" y="223" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> 3D Geometry    </tspan><tspan class="val">RDKit ETKDGv3 + GFN2-xTB pre-opt converged (connectivity ok)</tspan></text>
+  <text x="56" y="245" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> Packaged       </tspan><tspan class="cyan">absorption/job.gjf</tspan><tspan class="muted">  +  </tspan><tspan class="cyan">absorption/run.sh</tspan><tspan class="muted">   [Linter: </tspan><tspan class="accent">PASS</tspan><tspan class="muted">]</tspan></text>
+
+  <line x1="56" y1="266" x2="984" y2="266" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Step 2 -->
+  <rect x="56" y="282" width="310" height="24" rx="6" fill="#1e1b4b" stroke="#7c3aed" stroke-width="0.9"/>
+  <text x="68" y="298" class="section" style="fill:#d8b4fe;">2. SAME 4B MODEL → SWITCH TO ORCA 6.1</text>
+
+  <text x="56" y="328" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
+  <text x="74" y="350" class="mono" xml:space="preserve"><tspan class="flag">--smiles</tspan><tspan class="str"> 'COc1ccccc1'</tspan><tspan class="flag"> --engine</tspan><tspan class="accent"> orca</tspan><tspan class="flag"> --scheduler</tspan><tspan class="cmd"> local</tspan><tspan class="flag"> --output</tspan><tspan class="cmd"> orca-job</tspan></text>
+
+  <text x="56" y="379" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> ORCA 6.1 Input </tspan><tspan class="val">! CAM-B3LYP def2-SVP CPCM(Acetonitrile) · %pal 8 · %tddft nroots 10</tspan></text>
+  <text x="56" y="401" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> Packaged       </tspan><tspan class="cyan">orca-job/job.inp</tspan><tspan class="muted">    +  </tspan><tspan class="cyan">orca-job/run.sh</tspan><tspan class="muted">   [Zero Retraining]</tspan></text>
+
+  <line x1="56" y1="422" x2="984" y2="422" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Step 3 -->
+  <rect x="56" y="438" width="346" height="24" rx="6" fill="#052e16" stroke="#16a34a" stroke-width="0.9"/>
+  <text x="68" y="454" class="section" style="fill:#86efac;">3. PARSE LOG → HOMO/LUMO &amp; TD-DFT REPORT</text>
+
+  <text x="56" y="484" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="flag">parse</tspan><tspan class="cmd"> water_td.log</tspan></text>
+
+  <!-- Result Table Box -->
+  <rect x="56" y="500" width="928" height="128" rx="8" class="box"/>
+  <text x="76" y="526" class="mono" xml:space="preserve"><tspan class="accent">Normal termination</tspan><tspan class="muted">   │   Imaginary Freq: </tspan><tspan class="val">0</tspan><tspan class="muted">   │   Spin Check: </tspan><tspan class="val">Closed-shell Singlet</tspan></text>
+  <line x1="76" y1="538" x2="964" y2="538" stroke="#1f2937" stroke-width="1"/>
+
+  <text x="76" y="562" class="mono" xml:space="preserve"><tspan class="muted">Total Energy    </tspan><tspan class="val">-76.408720 Hartree</tspan></text>
+  <text x="76" y="586" class="mono" xml:space="preserve"><tspan class="muted">HOMO / LUMO     </tspan><tspan class="cyan">-7.9381 eV</tspan><tspan class="muted">  /  </tspan><tspan class="cyan">+1.7908 eV</tspan><tspan class="muted">      (HOMO–LUMO Gap: </tspan><tspan class="accent">9.7289 eV</tspan><tspan class="muted">)</tspan></text>
+  <text x="76" y="610" class="mono" xml:space="preserve"><tspan class="muted">S1 Excitation   </tspan><tspan class="str">154.47 nm</tspan><tspan class="muted">  (8.026 eV)              (Oscillator strength </tspan><tspan class="val">f = 0.0144</tspan><tspan class="muted">)</tspan></text>
+
+  <!-- Footer Badges -->
+  <rect x="56" y="646" width="144" height="28" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="128" y="664" text-anchor="middle" class="badge" fill="#4ade80">100% Local Offline</text>
+
+  <rect x="212" y="646" width="156" height="28" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="290" y="664" text-anchor="middle" class="badge" fill="#38bdf8">124 MB QLoRA Adapter</text>
+
+  <rect x="380" y="646" width="176" height="28" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="468" y="664" text-anchor="middle" class="badge" fill="#c084fc">Gaussian 16 + ORCA 6.1</text>
+
+  <rect x="568" y="646" width="144" height="28" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="640" y="664" text-anchor="middle" class="badge" fill="#fde047">Local / Slurm / PBS</text>
+
+  <text x="984" y="664" text-anchor="end" class="badge" fill="#94a3b8">github.com/Vonkid/qc-workflow-agent</text>
+</svg>

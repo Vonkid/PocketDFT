@@ -1,5 +1,9 @@
 # QC Workflow Agent
 
+![qc-workflow-agent demo](docs/demo.svg)
+
+The demo shows the original command name. Use `./qc-agent` for all three examples in this repository.
+
 A local 4B model turns English or Chinese requests into [structured JSON](schemas/job-v1.schema.json). A deterministic Python compiler builds Gaussian or ORCA jobs for a workstation, Slurm or PBS. The `parse` command summarizes Gaussian results.
 
 [中文说明](#中文说明) · [v0.1.1 adapter](#download-the-frozen-adapter) · [Configuration](#running-jobs) · [Citation](#how-to-cite) · [License](LICENSE)
