@@ -1,0 +1,5 @@
+ Charge =  0 Multiplicity = 1
+ SCF Done:  E(RHF) =  -74.9629777179     A.U. after    7 cycles
+ Alpha  occ. eigenvalues --  -20.24179  -1.26825  -0.61775  -0.45298  -0.39123
+ Alpha virt. eigenvalues --    0.60537   0.74199
+ Frequencies --   2042.0800              4491.3375              4794.0814

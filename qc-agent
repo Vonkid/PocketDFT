@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+umask 077
+app="$(cd "$(dirname "$0")" && pwd -P)"
+python="${QC_AGENT_PYTHON:-python3}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+case "${1:-}" in
+    parse) exec "$python" -B "$app/recipe_infer.py" "$@" ;;
+esac
+for option in "$@"; do
+    case "$option" in
+        --decision-json|--decision-json=*|--model|--model=*|--local) exec "$python" -B "$app/recipe_infer.py" "$@" ;;
+    esac
+done
+exec "$python" -B "$app/recipe_infer.py" --local "$@"

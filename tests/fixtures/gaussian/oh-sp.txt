@@ -1,0 +1,14 @@
+ Charge =  0 Multiplicity = 2
+ Initial guess <Sx>= 0.0000 <Sy>= 0.0000 <Sz>= 0.5000 <S**2>= 0.7500 S= 0.5000
+ SCF Done:  E(UB3LYP) =  -75.7233076680     A.U. after   11 cycles
+ <Sx>= 0.0000 <Sy>= 0.0000 <Sz>= 0.5000 <S**2>= 0.7519 S= 0.5010
+ S**2 before annihilation     0.7519,   after     0.7500
+ Alpha  occ. eigenvalues --  -19.21268  -1.01069  -0.46889  -0.40443  -0.32937
+ Alpha virt. eigenvalues --    0.07304   0.77773   0.81602   0.83895   0.86453
+ Alpha virt. eigenvalues --    1.08279   1.68893   1.73750   1.75139   1.75145
+ Alpha virt. eigenvalues --    2.41081   3.36400
+  Beta  occ. eigenvalues --  -19.18804  -0.94052  -0.44266  -0.30239
+  Beta virt. eigenvalues --   -0.15405   0.08167   0.78777   0.85764   0.88054
+  Beta virt. eigenvalues --    0.91579   1.10507   1.74717   1.75412   1.81472
+  Beta virt. eigenvalues --    1.82248   2.43529   3.40728
+ Normal termination of Gaussian 16

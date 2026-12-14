@@ -1,0 +1,7 @@
+{
+  "scheduler": "pbs",
+  "account": "YOUR_ACCOUNT",
+  "queue": "YOUR_QUEUE",
+  "env_setup_cmds": [],
+  "clean_scratch": true
+}

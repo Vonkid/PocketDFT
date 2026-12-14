@@ -1,0 +1,2 @@
+ Charge =  0 Multiplicity = 1
+ Error termination via Lnk1e in l101.exe

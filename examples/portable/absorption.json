@@ -1,0 +1,23 @@
+{
+  "action": "build_job",
+  "charge": 0,
+  "multiplicity": 1,
+  "steps": [
+    {
+      "job_type": "td",
+      "method": "B3LYP",
+      "basis": "6-31G(d)",
+      "solvent_model": null,
+      "solvent": null,
+      "extra_keywords": ["TD=(NStates=3)"],
+      "chk_mode": "new"
+    }
+  ],
+  "slurm": {
+    "cpus": 1,
+    "gaussian_mem_gb": 1,
+    "slurm_mem_gb": 3,
+    "slurm_time": "01:00:00"
+  },
+  "formchk": false
+}

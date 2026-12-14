@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QC workflow decision v1",
+  "$defs": {
+    "BuildJob": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "build_job",
+          "title": "Action",
+          "type": "string"
+        },
+        "charge": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Charge"
+        },
+        "multiplicity": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Multiplicity"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "slurm": {
+          "$ref": "#/$defs/Resources"
+        },
+        "formchk": {
+          "title": "Formchk",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "charge",
+        "multiplicity",
+        "steps",
+        "slurm",
+        "formchk"
+      ],
+      "title": "BuildJob",
+      "type": "object"
+    },
+    "Patch": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "add_route_keywords": {
+          "items": {
+            "maxLength": 320,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9/.,*+=()_\\-]*$",
+            "type": "string"
+          },
+          "title": "Add Route Keywords",
+          "type": "array"
+        },
+        "remove_route_keywords": {
+          "items": {
+            "maxLength": 320,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9/.,*+=()_\\-]*$",
+            "type": "string"
+          },
+          "title": "Remove Route Keywords",
+          "type": "array"
+        },
+        "use_last_geom_or_chk": {
+          "enum": [
+            "original",
+            "checkpoint",
+            "last_geometry"
+          ],
+          "title": "Use Last Geom Or Chk",
+          "type": "string"
+        },
+        "slurm_mem_gb": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "gt": 0,
+              "multiple_of": 0.0009765625
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slurm Mem Gb"
+        },
+        "slurm_time": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[0-9]+-)?[0-9]{1,3}:[0-5][0-9]:[0-5][0-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slurm Time"
+        },
+        "gaussian_mem_gb": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "gt": 0,
+              "multiple_of": 0.0009765625
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gaussian Mem Gb"
+        },
+        "cpus": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpus"
+        },
+        "formchk": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formchk"
+        },
+        "restore_multiplicity": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restore Multiplicity"
+        },
+        "remove_gen_comment": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remove Gen Comment"
+        }
+      },
+      "required": [
+        "step",
+        "add_route_keywords",
+        "remove_route_keywords",
+        "use_last_geom_or_chk"
+      ],
+      "title": "Patch",
+      "type": "object"
+    },
+    "RepairJob": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "repair_job",
+          "title": "Action",
+          "type": "string"
+        },
+        "diagnosis": {
+          "pattern": "^(l[0-9]{1,5}|oom|timeout|imaginary_frequency|file_io|disk_full|scf_failure|missing_checkpoint|other)$",
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "patch": {
+          "$ref": "#/$defs/Patch"
+        }
+      },
+      "required": [
+        "action",
+        "diagnosis",
+        "patch"
+      ],
+      "title": "RepairJob",
+      "type": "object"
+    },
+    "Resources": {
+      "additionalProperties": false,
+      "properties": {
+        "cpus": {
+          "exclusiveMinimum": 0,
+          "title": "Cpus",
+          "type": "integer"
+        },
+        "gaussian_mem_gb": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "multiple_of": 0.0009765625,
+          "title": "Gaussian Mem Gb"
+        },
+        "slurm_mem_gb": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "multiple_of": 0.0009765625,
+          "title": "Slurm Mem Gb"
+        },
+        "slurm_time": {
+          "pattern": "^(?:[0-9]+-)?[0-9]{1,3}:[0-5][0-9]:[0-5][0-9]$",
+          "title": "Slurm Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cpus",
+        "gaussian_mem_gb",
+        "slurm_mem_gb",
+        "slurm_time"
+      ],
+      "title": "Resources",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "job_type": {
+          "enum": [
+            "sp",
+            "td",
+            "tda",
+            "opt",
+            "freq",
+            "opt_freq",
+            "stable",
+            "force",
+            "irc",
+            "guess"
+          ],
+          "title": "Job Type",
+          "type": "string"
+        },
+        "method": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_+*-]*$",
+          "title": "Method",
+          "type": "string"
+        },
+        "basis": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_+*(),.\\-]*$",
+          "title": "Basis",
+          "type": "string"
+        },
+        "solvent_model": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_+*-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solvent Model"
+        },
+        "solvent": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_+*-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solvent"
+        },
+        "solvent_options": {
+          "items": {
+            "maxLength": 320,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9/.,*+=()_\\-]*$",
+            "type": "string"
+          },
+          "title": "Solvent Options",
+          "type": "array"
+        },
+        "extra_keywords": {
+          "items": {
+            "maxLength": 320,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9/.,*+=()_\\-]*$",
+            "type": "string"
+          },
+          "title": "Extra Keywords",
+          "type": "array"
+        },
+        "chk_mode": {
+          "enum": [
+            "new",
+            "previous",
+            "checkpoint",
+            "guess_checkpoint",
+            "check"
+          ],
+          "title": "Chk Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_type",
+        "method",
+        "basis",
+        "solvent_model",
+        "solvent",
+        "extra_keywords",
+        "chk_mode"
+      ],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "build_job": "#/$defs/BuildJob",
+      "repair_job": "#/$defs/RepairJob"
+    },
+    "propertyName": "action"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/BuildJob"
+    },
+    {
+      "$ref": "#/$defs/RepairJob"
+    }
+  ]
+}

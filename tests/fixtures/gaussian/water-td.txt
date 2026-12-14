@@ -1,0 +1,14 @@
+ Charge =  0 Multiplicity = 1
+ SCF Done:  E(RB3LYP) =  -76.4087199598     A.U. after    9 cycles
+ Excited State   1:      Singlet-A"     8.0262 eV  154.47 nm  f=0.0144  <S**2>=0.000
+       5 ->  6         0.70714
+ Total Energy, E(TD-HF/TD-DFT) =  -76.1137634804
+ Excited State   2:      Singlet-A"    10.0786 eV  123.02 nm  f=0.0000  <S**2>=0.000
+       5 ->  7         0.70672
+ Excited State   3:      Singlet-A'    10.5404 eV  117.63 nm  f=0.0929  <S**2>=0.000
+       4 ->  6         0.70235
+ Alpha  occ. eigenvalues --  -19.13578  -1.00200  -0.52284  -0.37121  -0.29172
+ Alpha virt. eigenvalues --    0.06581   0.15232   0.78078   0.86947   0.89092
+ Alpha virt. eigenvalues --    0.89577   1.06929   1.19218   1.72914   1.74321
+ Alpha virt. eigenvalues --    1.77910   2.29430   2.59779   3.55919
+ Normal termination of Gaussian 16

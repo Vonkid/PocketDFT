@@ -1,0 +1,3 @@
+ SCF Done:  E(RB2PLYP) =  -1.15466861477     A.U. after    5 cycles
+ E2(B2PLYP) =    -0.5737988314D-02 E(B2PLYP) =    -0.11604066030888D+01
+ Normal termination of Gaussian 16

@@ -1,0 +1,8 @@
+{
+  "scheduler": "slurm",
+  "account": "YOUR_ACCOUNT",
+  "partition": "YOUR_PARTITION",
+  "module": "YOUR_MODULE",
+  "env_setup_cmds": [],
+  "clean_scratch": true
+}

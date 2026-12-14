@@ -1,0 +1,79 @@
+QC Workflow Agent Noncommercial Use and Academic Citation License
+Version 1.0, 14 December 2026
+
+1. Scope and prior licenses
+
+This license covers the original QC Workflow Agent code, documentation and
+examples distributed with it, to the extent the respective rights holders
+can license them. It covers a separately distributed model adapter only
+when the adapter's own release expressly adopts this license.
+
+This license does not revoke, narrow or replace rights granted under any
+earlier or independent license. In particular, the v0.1.0 source and adapter
+remain available under Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+You may rely on that license for material it covers, including unchanged
+copies. Third-party code, models and software retain their own terms.
+
+2. Permission for noncommercial use
+
+Subject to the conditions below, each rights holder grants you a worldwide,
+nonexclusive, royalty-free license to use, reproduce, study, modify and
+redistribute the covered materials for noncommercial purposes. These
+permissions include personal projects, education and noncommercial research.
+
+Noncommercial use means use that is not primarily intended to obtain a
+commercial advantage or monetary compensation. The purpose of the activity
+controls. An institutional affiliation, research grant, academic salary
+or publication in a commercial journal does not by itself make a use
+commercial.
+
+3. Commercial use
+
+Commercial use requires separate prior written permission from the
+applicable rights holders. Examples include incorporation into a paid
+product, offering a paid service, fee-for-service calculations and internal
+research primarily directed at developing a commercial product or service.
+A citation or an authorization request alone grants no commercial rights.
+
+4. Citation in public academic outputs
+
+As a condition of the permissions in section 2, if you publicly communicate
+academic work that used the covered materials or a modified version to
+prepare, run, analyze or evaluate the reported research, you must cite
+QC Workflow Agent in that output. This includes articles, preprints, theses,
+conference presentations, posters, public research reports and datasets.
+
+Identify QC Workflow Agent, credit the QC Workflow Agent contributors,
+provide the repository URL or a persistent identifier for the software,
+and give the version or commit used. If a covered adapter was used, include
+its version. Identify material modifications. Use the references, methods,
+credits or accompanying metadata as appropriate for the medium. If the
+venue requires anonymous peer review, include the citation in the public
+version. Internal work that is never publicly communicated needs no citation.
+
+See CITATION.cff for citation metadata. For commercial licensing, contact
+the maintainers via the repository's public issue tracker without posting
+confidential information.
+
+5. Redistribution
+
+Include this license and the applicable copyright, attribution and license
+notices with every redistributed copy or modified version. Mark changes
+prominently and keep these conditions on the covered portions. You may not
+grant others commercial rights you do not hold.
+
+6. Research results and reserved rights
+
+This license claims no ownership of your inputs, research findings or
+generated outputs. Section 4 applies when you report research publicly as
+described there. This license does not restrict statutory exceptions or
+limitations. No trademark rights or endorsement are granted. All rights
+not expressly granted are reserved.
+
+7. Termination and disclaimer
+
+The permissions granted here terminate if you violate these conditions.
+To the extent permitted by law, the covered materials are provided as is,
+without warranties of accuracy, merchantability, fitness for a particular
+purpose or noninfringement. To the extent permitted by law, the rights
+holders are not liable for damages arising from their use.
