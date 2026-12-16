@@ -5,6 +5,8 @@ import math
 from pathlib import Path
 import re
 
+from .physics import summarize
+
 EV = 27.211386245988
 NUM = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[DEde][+-]?\d+)?"
 MO = re.compile(r"^\s*(Alpha|Beta)\s+(occ|virt)\.\s+eigenvalues\s*--(.*)",re.I)
@@ -30,7 +32,7 @@ def frontier(occ, virt):
 
 
 def blank():
-    return dict(status="incomplete",error_code=None,charge=None,multiplicity=None,
+    return dict(route="",solvent=None,unstable=False,stable=False,optimized=False,status="incomplete",error_code=None,charge=None,multiplicity=None,
                 electronic_energy=None,scf_energy=None,energy_type=None,td_total_energy=None,
                 orbitals={},excited_states=[],frequencies_cm1=[],s2=None,s2_after=None,warnings=[])
 
@@ -51,24 +53,48 @@ def finish(row, levels):
         s=(row["multiplicity"]-1)/2
         row["s2_expected"]=s*(s+1)
         row["s2_delta"]=row["s2"]-row["s2_expected"]
-        if abs(row["s2_delta"])>0.1:
+        if abs(row["s2_delta"])>0.1 + 1e-10:
             row["warnings"].append("可能存在自旋污染，湮灭前 <S**2> 偏差超过 0.1")
     for state in row["excited_states"]:
         state["transitions"].sort(key=lambda x:abs(x["coefficient"]),reverse=True)
     return row
 
 
-def parse_lines(lines):
+def parse_lines(lines, *, transition_state=False, expected=None):
     steps=[]
     row,levels=blank(),{}
     active=None
     last_link=None
+    collecting = False
     for line in lines:
-        if row["status"]!="incomplete" and re.search(
-            r"^\s*(?:Entering Gaussian System|Entering Link 1\s*=|Link1:|--Link1--|Charge\s*=|SCF Done:|#|Normal termination)", line,re.I):
+        marker = re.match(r"^\s*(?:--Link1--|Link1:|Entering Gaussian System)", line, re.I)
+        new_section = re.match(r"^\s*(?:Entering Link 1\s*=|Charge\s*=|SCF Done:|#|Normal termination|Frequencies\s+--|Excited State\s+\d+:)",line,re.I)
+        if ((marker and (row["route"] or row["charge"] is not None or row["electronic_energy"]
+                         or row["frequencies_cm1"] or row["excited_states"] or row["status"] != "incomplete"))
+                or (row["status"] != "incomplete" and new_section)):
             steps.append(finish(row,levels))
             row,levels=blank(),{}
             active=last_link=None
+            collecting = False
+        if line.lstrip().startswith("#"):
+            row["route"] = line.lstrip().rstrip("\r\n")
+            collecting = True
+            continue
+        if collecting:
+            if not line.strip() or re.search(r"wave\s*function|Optimization completed|<S\*\*2>|Solvent\s*:", line, re.I) or re.match(r"^\s*-{3,}",line) or new_section or marker or ERROR.search(line):
+                collecting = False
+            else:
+                # Gaussian wraps long cards at fixed columns, even in the middle of a token.
+                row["route"] += line[1:].rstrip("\r\n") if line.startswith(" ") else line.rstrip("\r\n")
+                continue
+        if re.search(r"Optimization completed|Stationary point found",line,re.I):
+            row["optimized"] = True
+        if re.search(r"wave\s*function\s+(?:is\s+(?:not stable|unstable)|has\s+(?:an?\s+)?[^.]*instability)|(?:RHF|UHF|RKS|UKS|internal)\S* instability", line, re.I):
+            row["unstable"] = True
+        if re.search(r"wave\s*function is stable",line,re.I):
+            row["stable"] = True
+        if m:=re.match(r"^\s*Solvent\s*[:=]\s*([\w-]+)",line,re.I):
+            row["solvent"] = m[1].lower()
         if m:=re.search(r"Charge\s*=\s*(-?\d+)\s+Multiplicity\s*=\s*(\d+)",line):
             row.update(charge=int(m[1]),multiplicity=int(m[2]))
         if m:=re.search(rf"SCF Done:\s*(E\(.+?\))\s*=\s*({NUM})",line):
@@ -107,7 +133,11 @@ def parse_lines(lines):
             elif line.strip():
                 active=None
         if m:=re.search(r"^\s*Frequencies\s+--+\s+(.+)",line):
-            row["frequencies_cm1"].extend(num(v) for v in re.findall(NUM,m[1]))
+            for token in m[1].split():
+                if re.fullmatch(NUM, token):
+                    row["frequencies_cm1"].append(num(token))
+                else:
+                    row["incomplete_modes"] = True
         if "Initial guess" not in line and "Excited State" not in line:
             if m:=re.search(rf"<S\*\*2>\s*=\s*({NUM})",line):
                 row["s2"]=num(m[1])
@@ -127,12 +157,12 @@ def parse_lines(lines):
                     code=label
             row.update(status="error",error_code=code or last_link or "error")
     steps.append(finish(row,levels))
-    return {**steps[-1],"steps":steps}
+    return summarize(steps, transition_state=transition_state, expected=expected)
 
 
-def parse_log(path):
+def parse_log(path, **kwargs):
     with Path(path).open(errors="replace") as stream:
-        return parse_lines(stream)
+        return parse_lines(stream, **kwargs)
 
 
 def table(result):
@@ -166,19 +196,23 @@ def table(result):
         if step["s2"] is not None:
             rows.append(f"<S**2> {step['s2']}  expected {step.get('s2_expected','?')}  after {step['s2_after']}")
         rows.extend("! "+w for w in step["warnings"])
+    rows.append(f"Overall  {result['overall_status']}")
+    for f in result["physics_gate"]["findings"]:
+        rows.append(f"{f['severity']}  Step {f['step']}  {f['code']}  {f['message']}")
     return "\n".join(rows)
 
 
 def main(argv):
-    parser=argparse.ArgumentParser(prog="qc-agent parse")
+    parser=argparse.ArgumentParser(prog="pocketdft parse")
     parser.add_argument("log",type=Path)
     parser.add_argument("--output",type=Path)
+    parser.add_argument("--transition-state", action="store_true", help="Expect one imaginary mode in each frequency calculation")
     args=parser.parse_args(argv)
     out=args.output or args.log.with_name("summary.json")
     try:
         if out.resolve()==args.log.resolve() or (out.exists() and out.samefile(args.log)):
             raise ValueError("Choose a different summary path")
-        result=parse_log(args.log)
+        result=parse_log(args.log, transition_state=args.transition_state)
         out.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
     except (OSError,ValueError) as error:
         parser.error(str(error))

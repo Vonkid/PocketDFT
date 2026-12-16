@@ -1,15 +1,15 @@
-QC Workflow Agent Noncommercial Use and Academic Citation License
+PocketDFT Noncommercial Use and Academic Citation License
 Version 1.0, 14 December 2026
 
 1. Scope and prior licenses
 
-This license covers the original QC Workflow Agent code, documentation and
+This license covers the original PocketDFT code, documentation and
 examples distributed with it, to the extent the respective rights holders
 can license them. It covers a separately distributed model adapter only
 when the adapter's own release expressly adopts this license.
 
 This license does not revoke, narrow or replace rights granted under any
-earlier or independent license. In particular, the v0.1.0 source and adapter
+earlier or independent license. In particular, the QC Workflow Agent v0.1.0 source and adapter
 remain available under Apache License 2.0 (see LICENSES/Apache-2.0.txt).
 You may rely on that license for material it covers, including unchanged
 copies. Third-party code, models and software retain their own terms.
@@ -40,10 +40,10 @@ A citation or an authorization request alone grants no commercial rights.
 As a condition of the permissions in section 2, if you publicly communicate
 academic work that used the covered materials or a modified version to
 prepare, run, analyze or evaluate the reported research, you must cite
-QC Workflow Agent in that output. This includes articles, preprints, theses,
+PocketDFT in that output. This includes articles, preprints, theses,
 conference presentations, posters, public research reports and datasets.
 
-Identify QC Workflow Agent, credit the QC Workflow Agent contributors,
+Identify PocketDFT, credit the PocketDFT contributors,
 provide the repository URL or a persistent identifier for the software,
 and give the version or commit used. If a covered adapter was used, include
 its version. Identify material modifications. Use the references, methods,

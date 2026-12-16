@@ -1,1 +1,1 @@
-"""QC Workflow Agent."""
+"""PocketDFT."""

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 type: software
-version: "0.1.1"
-date-released: 2026-12-14
-title: "QC Workflow Agent"
-message: "When the citation condition in LICENSE applies, cite QC Workflow Agent in public academic outputs. Include the public repository URL, the version or commit and any applicable adapter version."
+version: "0.2.0"
+date-released: 2026-12-17
+title: "PocketDFT"
+message: "When the citation condition in LICENSE applies, cite PocketDFT in public academic outputs. Include the public repository URL, the version or commit and any applicable adapter version."
 authors:
-  - name: "QC Workflow Agent contributors"
-abstract: "Local model-assisted preparation of Gaussian and ORCA jobs with deterministic compilation and Gaussian log analysis."
+  - name: "PocketDFT contributors"
+abstract: "Local 4B agent for Gaussian and ORCA with deterministic physics checks and bounded recovery."
 keywords:
   - computational chemistry
   - reproducible workflows

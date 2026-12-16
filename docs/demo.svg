@@ -55,13 +55,13 @@
   <circle cx="54" cy="44" r="6" fill="#ff5f56"/>
   <circle cx="74" cy="44" r="6" fill="#ffbd2e"/>
   <circle cx="94" cy="44" r="6" fill="#27c93f"/>
-  <text x="520" y="48" text-anchor="middle" class="title">qc-workflow-agent  —  Qwen3.5-4B (124 MB QLoRA) · Local Offline</text>
+  <text x="520" y="48" text-anchor="middle" class="title">PocketDFT  —  Qwen3.5-4B (124 MB QLoRA) · Local Offline</text>
 
   <!-- Step 1 -->
   <rect x="56" y="82" width="268" height="24" rx="6" fill="#172554" stroke="#2563eb" stroke-width="0.9"/>
   <text x="68" y="98" class="section">1. NATURAL LANGUAGE → GAUSSIAN</text>
 
-  <text x="56" y="128" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
+  <text x="56" y="128" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./pocketdft </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
   <text x="74" y="150" class="mono" xml:space="preserve"><tspan class="flag">--smiles</tspan><tspan class="str"> 'COc1ccccc1'</tspan><tspan class="flag"> --scheduler</tspan><tspan class="cmd"> local</tspan><tspan class="flag"> --output</tspan><tspan class="cmd"> absorption</tspan></text>
 
   <text x="56" y="179" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> Decision JSON  </tspan><tspan class="val">CAM-B3LYP/def2SVP · SMD(Acetonitrile) · TD(NStates=10) · formchk</tspan></text>
@@ -75,7 +75,7 @@
   <rect x="56" y="282" width="310" height="24" rx="6" fill="#1e1b4b" stroke="#7c3aed" stroke-width="0.9"/>
   <text x="68" y="298" class="section" style="fill:#d8b4fe;">2. SAME 4B MODEL → SWITCH TO ORCA 6.1</text>
 
-  <text x="56" y="328" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
+  <text x="56" y="328" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./pocketdft </tspan><tspan class="str">'帮我算一下这个染料在乙腈里的 HOMO/LUMO 和吸收颜色'</tspan><tspan class="cmd"> \</tspan></text>
   <text x="74" y="350" class="mono" xml:space="preserve"><tspan class="flag">--smiles</tspan><tspan class="str"> 'COc1ccccc1'</tspan><tspan class="flag"> --engine</tspan><tspan class="accent"> orca</tspan><tspan class="flag"> --scheduler</tspan><tspan class="cmd"> local</tspan><tspan class="flag"> --output</tspan><tspan class="cmd"> orca-job</tspan></text>
 
   <text x="56" y="379" class="mono" xml:space="preserve"><tspan class="ok">✓</tspan><tspan class="muted"> ORCA 6.1 Input </tspan><tspan class="val">! CAM-B3LYP def2-SVP CPCM(Acetonitrile) · %pal 8 · %tddft nroots 10</tspan></text>
@@ -87,7 +87,7 @@
   <rect x="56" y="438" width="346" height="24" rx="6" fill="#052e16" stroke="#16a34a" stroke-width="0.9"/>
   <text x="68" y="454" class="section" style="fill:#86efac;">3. PARSE LOG → HOMO/LUMO &amp; TD-DFT REPORT</text>
 
-  <text x="56" y="484" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./gauss-m3 </tspan><tspan class="flag">parse</tspan><tspan class="cmd"> water_td.log</tspan></text>
+  <text x="56" y="484" class="mono" xml:space="preserve"><tspan class="prompt">$</tspan><tspan class="cmd"> ./pocketdft </tspan><tspan class="flag">parse</tspan><tspan class="cmd"> water_td.log</tspan></text>
 
   <!-- Result Table Box -->
   <rect x="56" y="500" width="928" height="128" rx="8" class="box"/>
@@ -111,5 +111,5 @@
   <rect x="568" y="646" width="144" height="28" rx="6" fill="#161b22" stroke="#30363d"/>
   <text x="640" y="664" text-anchor="middle" class="badge" fill="#fde047">Local / Slurm / PBS</text>
 
-  <text x="984" y="664" text-anchor="end" class="badge" fill="#94a3b8">github.com/Vonkid/qc-workflow-agent</text>
+  <text x="984" y="664" text-anchor="end" class="badge" fill="#94a3b8">github.com/Vonkid/PocketDFT</text>
 </svg>

@@ -51,17 +51,30 @@ def local_paths(args):
     import hashlib
     root = Path(__file__).resolve().parent
     args.model = os.environ.get("QC_AGENT_MODEL_DIR", str(root/"models/Qwen3.5-4B"))
-    args.adapter = Path(os.environ.get("QC_AGENT_ADAPTER_DIR",root/"adapters/qc-workflow-agent-v0.1.1"))
+    adapter = root / "adapters/pocketdft-v0.2.0"
+    legacy = root / "adapters/qc-workflow-agent-v0.1.1"
+    if not adapter.exists() and legacy.is_dir():
+        adapter = legacy
+    args.adapter = Path(os.environ.get("QC_AGENT_ADAPTER_DIR", adapter))
     if not Path(args.model).is_dir() or not (args.adapter/"selection.json").is_file():
         raise ValueError("Set QC_AGENT_MODEL_DIR and QC_AGENT_ADAPTER_DIR to a local model and frozen adapter, "
                          "or compile without MLX using --decision-json examples/portable/absorption.json")
     manifest = json.loads((args.adapter/'selection.json').read_text())
-    for filename in ('adapters.safetensors', 'adapter_config.json'):
+    frozen = {
+        "adapters.safetensors": "bb3d1fc8742b0f7dd826d625349b3dbc77b18fbfe4702e14e4178e4563863702",
+        "adapter_config.json": "3b0d708650cceeb31fab158bdc677e66f3618779d33cdb87b1d24ea3a2681f24",
+    }
+    if any(manifest.get("files", {}).get(name) != digest for name, digest in frozen.items()):
+        raise ValueError("Unexpected frozen adapter manifest")
+    for filename in frozen:
         if hashlib.sha256((args.adapter/filename).read_bytes()).hexdigest() != manifest['files'][filename]:
             raise ValueError("Frozen adapter failed verification")
 
 
 def main():
+    if sys.argv[1:2]==["loop"]:
+        from qc_agent.loop import main as loop
+        return loop(sys.argv[2:])
     if sys.argv[1:2]==["parse"]:
         from qc_agent.results import main as parse
         return parse(sys.argv[2:])
@@ -70,7 +83,7 @@ def main():
     from qc_agent.profile import ComputeProfile
     from qc_agent.structured_retry import validated_decision
     from qc_agent.recommend import suggestions, add_recommendations
-    p = argparse.ArgumentParser(description=__doc__,epilog="Results: qc-agent parse job.log [--output summary.json]")
+    p = argparse.ArgumentParser(description=__doc__,epilog="See also ./pocketdft parse --help and ./pocketdft loop --help")
     p.add_argument("request", nargs="?")
     p.add_argument("--output", type=Path, help="New job folder, defaults to a unique local directory")
     source = p.add_mutually_exclusive_group(required=True)

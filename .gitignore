@@ -57,3 +57,10 @@ summary.json
 !examples/portable/water.xyz
 chem.*/
 orca-files/
+
+# Local controller state can include user-provided structures and diagnostics
+step-*/attempt-*/
+plan.json
+report.json
+repair.json
+launcher.txt
