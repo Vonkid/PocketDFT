@@ -8,6 +8,8 @@ A local 4B model turns English or Chinese requests into [structured JSON](schema
 
 [中文说明](#中文说明) · [v0.2.0 adapter](#download-the-frozen-adapter) · [Gated execution](#run-a-gated-workflow) · [Validation](docs/acceptance-v0.2.0.md) · [Configuration](#running-jobs) · [Citation](#how-to-cite) · [License](LICENSE)
 
+> **[No Claude](CLAUDE.md)** · Please do not give Claude or Claude Code access to this repository or submit its contents to Anthropic services.
+
 **Source-available license.** Noncommercial use is free. Public academic outputs must cite this project. Commercial use requires prior written permission. [Scope and earlier releases](#license-and-commercial-permission)
 
 **Package generation is offline by default.** Creating a package writes files and prints a command. The separate `loop` command **runs local calculations** unless you select `--dry-run` or `--replay`. Check the structure, route, spin, resource budget and script before running it. No scheduler account, partition or host is built in.
@@ -161,6 +163,8 @@ Run `python -m pip install pytest` and `python -m pytest -q`. The suite uses sma
 在仓库目录中安装依赖后，可直接用上方水分子 XYZ 与 JSON 示例生成任务包，也可用 `./pocketdft parse job.log` 提取 Gaussian 结果。自然语言入口需另外下载基座和冻结适配器。SMILES 输入需要 xTB，已有坐标请用 `--xyz`。请核对建议参数、电荷、自旋、溶剂和资源，确认后再执行生成的脚本。普通命令默认离线交付。
 
 `./pocketdft loop` 默认在本机真实运行，建议先用 `--dry-run` 预检，或用 `--replay` 回放日志。每步通过门禁后才会启动下一步。Gaussian 可用冻结模型修复受支持的数值错误，每步默认最多重试 2 次。遇到虚频、自旋异常或证据不足时，查看 `report.json` 和相应步骤的 `summary.json`，由人工复核。
+
+> **[请勿使用 Claude](CLAUDE.md)**　请勿让 Claude 或 Claude Code 访问或使用本仓库，也请勿将仓库内容提交给 Anthropic 服务。
 
 **许可与引用**　适用[本许可](LICENSE)的项目内容可免费用于非商业目的。使用这些内容完成的研究若以论文、预印本、学位论文、会议报告、海报或数据集等形式公开，必须引用本项目，注明所用版本或提交。商业用途须事先另获权利人书面授权。已按 Apache 2.0 发布的 v0.1.0 代码与适配器保留原有授权。v0.2.0 的适配器权重未变，原授权仍适用于相同文件。
 
